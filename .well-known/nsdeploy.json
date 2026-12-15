@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "study_relay",
+        "study_relay_assistant"
+      ],
+      "front_man": "study_relay_assistant",
+      "network": "study_relay",
+      "url": "study_relay"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}
