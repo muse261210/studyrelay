@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyRelay — an open agentic website for English study plans</title>
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+<style>
+  body{margin:0 auto;max-width:1000px;padding:24px 16px;font:16px/1.55 system-ui,sans-serif;color:#17202a}
+  .hero{background:#eef4ff;border:1px solid #c9dcff;border-radius:14px;padding:20px}
+  .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:16px 0}
+  label{display:grid;gap:4px;font-weight:600} select,input{padding:8px;font:inherit}
+  button{padding:9px 16px;font:inherit;border-radius:8px;border:1px solid #2563eb;background:#2563eb;color:#fff;cursor:pointer}
+  .block{border:1px solid #d8dee6;border-radius:10px;padding:10px 14px;margin:8px 0}
+  .rule{color:#475569} .note{color:#475569;font-size:.92em}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>StudyRelay</h1>
+  <p>An open agentic website that builds your daily English study plan. Its assistant
+  delegates to listening and reading coach agents on this site, and asks the separate
+  <a href="https://muse261210.github.io/vocab-lab/">Vocab Lab</a> agentic website for vocabulary sets — agents calling
+  agents on a partner site, in your browser.</p>
+  <p class="note">Demo mode runs with no API key and no cost. You can optionally add your
+  own LLM key in the assistant settings; it stays in your browser.</p>
+</header>
+<main>
+  <div class="controls">
+    <label>Level
+      <select id="level"><option>A2</option><option>B1</option><option>B2</option></select>
+    </label>
+    <label>Minutes per day
+      <input id="minutes" type="number" value="30" min="5" max="180">
+    </label>
+    <button id="build" type="button">Build my plan</button>
+  </div>
+  <section id="plan" aria-live="polite"></section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask StudyRelay</h2>
+    <p>Try: “I am A2 and have 30 minutes a day. Build today's plan and get me a word set.”</p>
+    <p class="assistant-note">In demo mode nothing leaves your browser. If you add your own
+    LLM key, your messages and this page's data go to the provider you choose.</p>
+    <p id="assistant-status" role="status">Connecting the assistant…</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
