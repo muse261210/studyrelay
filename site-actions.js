@@ -8,7 +8,7 @@ class SiteActions {
       name: "get_study_state",
       description: "Read the learner profile, available levels and materials, the current saved plan, and the Vocab Lab partner link. Call before answering about levels, materials or the plan.",
       effect: "read",
-      inputSchema: { type: "object", properties: { request: { type: "string" } }, additionalProperties: true },
+      inputSchema: { type: "object", properties: { request: { type: "string" } }, additionalProperties: false },
       execute: () => App.page.getState(),
     });
     actions.register({
@@ -16,7 +16,7 @@ class SiteActions {
       description: "Build and save today's study plan on the visible page. Pass level (A2, B1 or B2) and minutesPerDay when the visitor gave them; otherwise pass their request text and the site's rules parse it. Reversible: the visitor can rebuild the plan any time.",
       effect: "write",
       inputSchema: {
-        type: "object", additionalProperties: true, required: ["request"],
+        type: "object", additionalProperties: false, required: ["request"],
         properties: {
           request: { type: "string", description: "The visitor's request in plain language." },
           level: { type: "string", enum: ["A2", "B1", "B2"] },
